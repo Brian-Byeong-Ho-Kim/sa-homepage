@@ -91,7 +91,7 @@ nav{display:flex;gap:36px;font-weight:700;font-size:15px}nav a:hover{text-decora
 <section id="quote"><div class="wrap">
   <h2>견적 요청</h2><p>부품 라벨 사진 한 장이면 충분합니다. 수량만 함께 적어 주세요.</p>
   <div class="quick">
-    <a class="q1 main" id="kakao" href="#quote" role="button" hidden><b>카카오톡 문의</b><span aria-live="polite">채널 준비 중</span></a>
+    <a class="q1 main" id="kakao" href="#quote" role="button"><b>카카오톡 문의</b><span aria-live="polite">채널 준비 중</span></a>
     <a class="q1" id="sms" href="sms:01091986837?body=%5B%EA%B2%AC%EC%A0%81%EC%9A%94%EC%B2%AD%5D%20"><b>문자 보내기</b><span>010-9198-6837</span></a>
     <a class="q1" href="tel:0314796544"><b>전화하기</b><span>031-479-6544</span></a>
     <a class="q1" href="mailto:sa4796544@naver.com?subject=%5B%EA%B2%AC%EC%A0%81%EC%9A%94%EC%B2%AD%5D"><b>메일 쓰기</b><span>sa4796544@naver.com</span></a>
@@ -156,7 +156,8 @@ tiles.forEach(t=>t.onclick=()=>{tiles.forEach(x=>x.setAttribute('aria-pressed',x
 // 카카오톡 채널을 만든 뒤 아래에 채팅 주소를 넣으세요. 예: https://pf.kakao.com/_abcde/chat
 const KAKAO='';
 const k=$('kakao');
-if(KAKAO){k.hidden=false;k.href=KAKAO;k.target='_blank';k.rel='noopener';k.removeAttribute('role');k.querySelector('span').textContent='1:1 채팅';}
+if(KAKAO){k.href=KAKAO;k.target='_blank';k.rel='noopener';k.removeAttribute('role');k.querySelector('span').textContent='1:1 채팅';}
+else k.onclick=e=>{e.preventDefault();k.querySelector('span').textContent='준비 중입니다. 문자나 전화를 이용해 주세요';};
 
 $('ask').onclick=()=>{$('sms').href='sms:01091986837?body='+encodeURIComponent('[견적요청] '+cur+' ');};
 </script>
